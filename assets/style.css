@@ -1,0 +1,345 @@
+/* ===========================
+   GLOBAL RESET & VARIABLES
+=========================== */
+:root {
+  --primary: #7f3fff;
+  --secondary: #b98bff;
+  --dark: #0f1035;
+  --light: #f7f8fc;
+  --text-dark: #1f2937;
+  --text-light: #6b7280;
+  --white: #ffffff;
+  --gradient-main: linear-gradient(135deg, #7f3fff, #b98bff);
+  --gradient-dark: linear-gradient(135deg, #0f1035, #1a1b4b);
+  --shadow-soft: 0 20px 40px rgba(0,0,0,0.08);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: var(--light);
+  color: var(--text-dark);
+  overflow-x: hidden;
+}
+
+/* ===========================
+   NAVBAR
+=========================== */
+.navbar {
+  width: 100%;
+  padding: 20px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--white);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar .logo {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+}
+
+.navbar ul li {
+  margin-left: 25px;
+}
+
+.navbar ul li a {
+  text-decoration: none;
+  color: var(--text-dark);
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.navbar ul li a:hover {
+  color: var(--primary);
+}
+
+.btn-primary {
+  background: var(--gradient-main);
+  color: var(--white);
+  padding: 10px 25px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: 500;
+  box-shadow: var(--shadow-soft);
+}
+
+/* ===========================
+   HERO SECTION
+=========================== */
+.hero {
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  padding: 0 80px;
+  background: linear-gradient(
+      rgba(255,255,255,0.95),
+      rgba(255,255,255,0.85)
+    ),
+    var(--gradient-main);
+  position: relative;
+}
+
+.hero-content {
+  max-width: 550px;
+}
+
+.hero-content h1 {
+  font-size: 48px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.hero-content p {
+  font-size: 16px;
+  color: var(--text-light);
+  margin-bottom: 30px;
+  line-height: 1.7;
+}
+
+.hero-content .btn-primary {
+  display: inline-block;
+}
+
+/* Decorative Shape */
+.hero::after {
+  content: "";
+  position: absolute;
+  right: -200px;
+  bottom: -200px;
+  width: 500px;
+  height: 500px;
+  background: var(--gradient-main);
+  border-radius: 50%;
+  opacity: 0.4;
+}
+
+/* ===========================
+   SECTION GENERAL
+=========================== */
+.section {
+  padding: 80px 60px;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.section-title h2 {
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.section-title span {
+  color: var(--primary);
+  font-size: 14px;
+  letter-spacing: 2px;
+}
+
+/* ===========================
+   SERVICES / CARDS
+=========================== */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+}
+
+.card {
+  background: var(--white);
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: var(--shadow-soft);
+  transition: 0.4s;
+  position: relative;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+}
+
+.card-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--gradient-main);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+.card h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.card p {
+  font-size: 14px;
+  color: var(--text-light);
+  line-height: 1.6;
+}
+
+/* ===========================
+   STATS SECTION
+=========================== */
+.stats {
+  background: var(--gradient-dark);
+  padding: 70px 50px;
+  color: var(--white);
+  text-align: center;
+}
+
+.stats h2 {
+  margin-bottom: 40px;
+  font-size: 28px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 40px;
+}
+
+.stat h3 {
+  font-size: 36px;
+  font-weight: 700;
+}
+
+.stat p {
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+/* ===========================
+   FORMS (LOGIN / UPLOAD)
+=========================== */
+.form-box {
+  max-width: 450px;
+  margin: auto;
+  background: var(--white);
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: var(--shadow-soft);
+}
+
+.form-box h2 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.form-box input,
+.form-box select {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  margin-bottom: 15px;
+  font-size: 14px;
+}
+
+.form-box button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 25px;
+  border: none;
+  background: var(--gradient-main);
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.form-box button:hover {
+  opacity: 0.9;
+}
+
+/* ===========================
+   DASHBOARD LINKS
+=========================== */
+.dashboard-links a {
+  background: var(--white);
+  padding: 15px 20px;
+  border-radius: 12px;
+  box-shadow: var(--shadow-soft);
+  text-decoration: none;
+  color: var(--text-dark);
+  display: block;
+  margin-bottom: 15px;
+  transition: 0.3s;
+}
+
+.dashboard-links a:hover {
+  transform: translateX(5px);
+  color: var(--primary);
+}
+
+/* ===========================
+   FOOTER
+=========================== */
+.footer {
+  background: #f0f1f7;
+  text-align: center;
+  padding: 20px;
+  font-size: 14px;
+  color: var(--text-light);
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+@media(max-width: 768px){
+  .hero {
+    padding: 60px 30px;
+  }
+
+  .hero-content h1 {
+    font-size: 36px;
+  }
+
+  .navbar {
+    padding: 20px 30px;
+  }
+}
+/* Ripple Effect */
+button, .btn-primary {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: rgba(255,255,255,0.6);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: rippleAnim 0.6s linear;
+}
+
+@keyframes rippleAnim {
+  from { opacity: 1; transform: scale(0); }
+  to { opacity: 0; transform: scale(12); }
+}
+
+/* Dark Mode */
+.dark-mode {
+  background: #0f1035;
+  color: #f4f6f8;
+}

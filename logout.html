@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Logging Out...</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  height: 100vh;
+  background: linear-gradient(135deg, #7f3fff, #5b2bcf);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.logout-box {
+  text-align: center;
+  animation: fadeIn 1s ease-in-out;
+}
+
+.circle {
+  width: 80px;
+  height: 80px;
+  border: 6px solid rgba(255,255,255,0.3);
+  border-top: 6px solid #fff;
+  border-radius: 50%;
+  margin: 0 auto 20px;
+  animation: spin 1s linear infinite;
+}
+
+h2 {
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+p {
+  opacity: 0.9;
+}
+
+/* Animations */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+</style>
+
+<script>
+setTimeout(() => {
+  window.location.href = "login.php";
+}, 2000);
+</script>
+
+</head>
+
+<body>
+
+<div class="logout-box">
+  <div class="circle"></div>
+  <h2>Logging Out</h2>
+  <p>Please wait...</p>
+</div>
+
+</body>
+</html>
